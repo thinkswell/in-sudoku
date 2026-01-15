@@ -57,6 +57,30 @@ body {
     text-align: center;
 }
 
+.animated-title {
+    background: linear-gradient(90deg, var(--accent-blue), #ffffff, var(--accent-blue));
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 3s linear infinite;
+    text-shadow: 0 0 20px rgba(138, 180, 248, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.animated-title:hover {
+    transform: scale(1.05);
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: 0% center;
+    }
+    100% {
+        background-position: 200% center;
+    }
+}
+
 .header-title p {
     font-size: 12px;
     color: var(--text-secondary);
@@ -132,6 +156,7 @@ body {
     cursor: pointer;
     position: relative;
     user-select: none;
+    transition: all 0.2s ease, box-shadow 0.3s ease;
 }
 
 .cell.given {
@@ -241,14 +266,19 @@ body {
 @keyframes blinkSuccessAnim {
     0% {
         background-color: var(--cell-bg);
+        box-shadow: 0 0 0 rgba(52, 235, 119, 0);
     }
 
     40% {
-        background-color: #34eb77;
+        background-color: #74ff8e;
+        box-shadow: 0 0 5px rgba(52, 235, 119, 0.8);
+        /* transform: scale(1.1); */
     }
 
     100% {
         background-color: var(--cell-bg);
+        box-shadow: 0 0 0 rgba(52, 235, 119, 0);
+        transform: scale(1);
     }
 }
 
@@ -274,6 +304,7 @@ body {
 
 .control-item:hover {
     color: var(--text-primary);
+    transform: translateY(-2px);
 }
 
 .control-item.active-mode {
@@ -298,11 +329,20 @@ body {
     font-size: 24px;
     color: var(--accent-blue);
     cursor: pointer;
-    transition: background 0.2s;
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+}
+
+.num-btn:hover {
+    background-color: #3c4043;
+    transform: translateY(-2px);
+    /* box-shadow: 0 4px 12px rgba(138, 180, 248, 0.3); */
+    border-color: var(--accent-blue);
 }
 
 .num-btn:active {
     background-color: #444;
+    transform: translateY(0);
 }
 
 .num-btn.action-btn {
@@ -325,7 +365,16 @@ body {
     width: 100%;
     border: none;
     cursor: pointer;
-    transition: transform 0.1s;
+    transition: all 0.3s ease;
+    /* box-shadow: 0 4px 15px rgba(138, 180, 248, 0.4); */
+    position: relative;
+    overflow: hidden;
+}
+
+.result-btn:hover {
+    transform: translateY(-2px);
+    /* box-shadow: 0 6px 20px rgba(138, 180, 248, 0.6); */
+    background: linear-gradient(135deg, var(--accent-blue), #9bc5ff);
 }
 
 .result-btn:active {
@@ -411,6 +460,32 @@ body {
     height: 0;
 }
 
+.app-footer {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    font-size: 11px;
+    color: var(--text-secondary);
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+    z-index: 10;
+}
+
+.app-footer:hover {
+    opacity: 1;
+}
+
+.app-footer a {
+    color: var(--accent-blue);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.app-footer a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
 .slider {
     position: absolute;
     cursor: pointer;
@@ -441,4 +516,30 @@ input:checked+.slider {
 
 input:checked+.slider:before {
     transform: translateX(20px);
+}
+
+.app-footer {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    font-size: 11px;
+    color: var(--text-secondary);
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+    z-index: 10;
+}
+
+.app-footer:hover {
+    opacity: 1;
+}
+
+.app-footer a {
+    color: var(--accent-blue);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.app-footer a:hover {
+    color: #ffffff;
+    text-decoration: underline;
 }

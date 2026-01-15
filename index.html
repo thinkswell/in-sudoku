@@ -3,7 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>6x6 Mini Sudoku Game</title>
+    <meta name="description" content="Play 6x6 Mini Sudoku puzzles! Challenge your brain with logical puzzles in easy, medium, and hard difficulties.">
+    <meta name="theme-color" content="#1a1c20">
+    <meta property="og:title" content="🧩 Mini Sudoku - Brain Teasing Puzzles">
+    <meta property="og:description" content="Play 6x6 Mini Sudoku puzzles! Challenge your brain with logical puzzles.">
+    <meta property="og:type" content="website">
+    <title>🧩 Mini Sudoku</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="alternate icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧩</text></svg>">
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
     <!-- FontAwesome -->
@@ -14,7 +22,7 @@
     <div class="app-container">
         <header class="main-header">
             <div class="header-title">
-                <h1>Mini Sudoku</h1>
+                <h1 class="animated-title">🧩 Mini Sudoku</h1>
                 <p>Logical 6x6 Puzzles</p>
             </div>
             <i class="fa-solid fa-gear settings-icon" onclick="showSettingsModal()"></i>
@@ -94,6 +102,10 @@
                 <button class="end-game-btn secondary-action" id="replayBtn">Replay Board</button>
             </div>
         </div>
+
+        <footer class="app-footer">
+            <span>Prompted with ❤️ by <a href="http://linkedin.com/in/-krishnavishwakarma" target="_blank" rel="noopener noreferrer">Krishna</a></span>
+        </footer>
     </div>
     <script src="script.js"></script>
 </body>

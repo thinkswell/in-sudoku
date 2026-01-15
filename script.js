@@ -600,6 +600,29 @@ document.getElementById("startNewGameBtn").onclick = () => {
   startMod.classList.remove("hidden");
 };
 
+// Dynamic title rotation
+const titleVariations = [
+  "🧩 Mini Sudoku",
+  "🎯 Puzzle Master",
+  "🧠 Brain Teaser",
+  "✨ Logic Challenge",
+  "🎮 Sudoku Pro",
+  "🔢 Number Puzzle",
+  "🧩 Mini Sudoku",
+  "⚡ Quick Solve",
+  "🎯 Think Fast",
+  "🧠 Mind Bender"
+];
+
+let titleIndex = 0;
+function rotateTitle() {
+  document.title = titleVariations[titleIndex];
+  titleIndex = (titleIndex + 1) % titleVariations.length;
+}
+
+// Start title rotation every 2.5 seconds
+setInterval(rotateTitle, 2500);
+
 // Check if saved game exists on page load
 if (hasSavedGameState()) {
   // Show resume modal
