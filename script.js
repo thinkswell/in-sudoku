@@ -101,6 +101,43 @@ const endMod = document.getElementById("endModal");
 const settingsMod = document.getElementById("settingsModal");
 const highlightToggle = document.getElementById("highlightToggle");
 
+// --- Analytics Tracking ---
+function trackEvent(eventName, eventParams = {}) {
+  if (typeof gtag !== 'undefined') {
+    gtag('event', eventName, eventParams);
+  }
+}
+
+// Track time spent periodically (every 30 seconds)
+let timeTrackingInterval = null;
+let sessionStartTime = Date.now();
+
+function startTimeTracking() {
+  if (timeTrackingInterval) clearInterval(timeTrackingInterval);
+  sessionStartTime = Date.now();
+  
+  timeTrackingInterval = setInterval(() => {
+    const timeSpent = Math.floor((Date.now() - sessionStartTime) / 1000);
+    trackEvent('time_spent', {
+      value: timeSpent,
+      time_unit: 'seconds'
+    });
+  }, 30000); // Track every 30 seconds
+}
+
+function stopTimeTracking() {
+  if (timeTrackingInterval) {
+    clearInterval(timeTrackingInterval);
+    timeTrackingInterval = null;
+  }
+}
+
+// Track page view on load
+if (typeof gtag !== 'undefined') {
+  trackEvent('page_view');
+  startTimeTracking();
+}
+
 function initGame(diff, replay = false) {
   difficulty = diff;
   document.getElementById("diffBadge").textContent = diff;
@@ -128,6 +165,14 @@ function initGame(diff, replay = false) {
 
   // Save game state after initialization
   saveGameState();
+  
+  // Track game start (only for new games, not replays)
+  if (!replay) {
+    trackEvent('game_started', {
+      difficulty: diff,
+      game_type: '6x6_mini_sudoku'
+    });
+  }
 }
 
 function render() {
@@ -288,6 +333,19 @@ function checkWin() {
   gameOn = false;
   clearInterval(timer);
   isBlinking = true;
+  
+  // Track game completion
+  const timeInSeconds = seconds;
+  const minutes = Math.floor(timeInSeconds / 60);
+  const secondsRemainder = timeInSeconds % 60;
+  
+  trackEvent('game_completed', {
+    difficulty: difficulty,
+    time_seconds: timeInSeconds,
+    time_formatted: `${minutes}:${secondsRemainder.toString().padStart(2, '0')}`,
+    game_type: '6x6_mini_sudoku'
+  });
+  
   setTimeout(() => {
     Array.from(gridEl.children).forEach((el) =>
       el.classList.add("blink-success")
@@ -301,6 +359,12 @@ function checkWin() {
 
 function undo() {
   if (historyStack.length === 0) return;
+  
+  // Track undo usage
+  trackEvent('undo_used', {
+    difficulty: difficulty
+  });
+  
   const m = historyStack.pop();
   currentBoard[m.r][m.c] = m.val;
   notesBoard[m.r][m.c] = m.notes;
@@ -311,6 +375,16 @@ function undo() {
 
 function getHint() {
   if (!gameOn) startClock();
+  
+  // Track hint usage
+  const emptyCells = currentBoard.flat().filter(c => c === 0).length;
+  const progress = Math.floor((36 - emptyCells) / 36 * 100);
+  
+  trackEvent('hint_used', {
+    difficulty: difficulty,
+    game_progress: progress + '%',
+    empty_cells: emptyCells
+  });
 
   let r, c, correctVal;
 
@@ -513,7 +587,13 @@ function closeSettingsModal() {
 // --- Interaction Listeners ---
 document
   .querySelectorAll(".difficulty-btn")
-  .forEach((b) => (b.onclick = () => initGame(b.dataset.diff)));
+  .forEach((b) => (b.onclick = () => {
+    // Track difficulty selection
+    trackEvent('difficulty_selected', {
+      difficulty: b.dataset.diff
+    });
+    initGame(b.dataset.diff);
+  }));
 document.getElementById("numpad").onclick = (e) => {
   const b = e.target.closest(".num-btn");
   if (!b) return;
@@ -530,9 +610,21 @@ document.getElementById("notesToggleBtn").onclick = () => {
   document.getElementById("notesStatus").textContent = isNotes
     ? "Notes ON"
     : "Notes OFF";
+  
+  // Track notes toggle
+  trackEvent('notes_toggled', {
+    enabled: isNotes,
+    difficulty: difficulty
+  });
 };
 
 document.getElementById("resetBtn").onclick = () => {
+  // Track reset usage
+  trackEvent('game_reset', {
+    difficulty: difficulty,
+    time_before_reset: seconds
+  });
+  
   initGame(difficulty, true);
 };
 
@@ -548,6 +640,14 @@ document.getElementById("checkBtn").onclick = () => {
       errs++;
     }
   });
+  
+  // Track progress check
+  trackEvent('progress_checked', {
+    difficulty: difficulty,
+    errors_found: errs,
+    time_elapsed: seconds
+  });
+  
   if (errs === 0) {
     const btn = document.getElementById("checkBtn"),
       old = btn.textContent;
@@ -589,6 +689,10 @@ highlightToggle.onchange = (e) => {
 // Wire up resume modal buttons
 document.getElementById("continueGameBtn").onclick = () => {
   resumeMod.classList.add("hidden");
+  
+  // Track resume game
+  trackEvent('game_resumed', {});
+  
   if (!loadGameState()) {
     // If load fails, show difficulty selection
     startMod.classList.remove("hidden");
@@ -598,6 +702,11 @@ document.getElementById("continueGameBtn").onclick = () => {
 document.getElementById("startNewGameBtn").onclick = () => {
   resumeMod.classList.add("hidden");
   startMod.classList.remove("hidden");
+  
+  // Track new game selected from resume modal
+  trackEvent('new_game_selected', {
+    source: 'resume_modal'
+  });
 };
 
 // Dynamic title rotation
