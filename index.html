@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6x6 Mini Sudoku Game</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="main-header">
+            <div class="header-title">
+                <h1>Mini Sudoku</h1>
+                <p>Logical 6x6 Puzzles</p>
+            </div>
+            <i class="fa-solid fa-gear settings-icon" onclick="showSettingsModal()"></i>
+        </header>
+
+        <div class="sub-header">
+            <div class="timer-container"><i class="fa-solid fa-stopwatch timer-icon"></i><span id="timer">00:00</span></div>
+            <div class="difficulty-badge" id="diffBadge">Medium</div>
+            <div id="resetBtn" class="reset-btn">Reset</div>
+        </div>
+
+        <div class="sudoku-grid" id="grid"></div>
+
+        <!-- Hint Badge positioned between Grid and Controls -->
+        <div id="hintBadge" class="hint-badge hidden">
+            <span id="hintText"></span>
+            <i class="fa-solid fa-circle-xmark close-hint" onclick="clearHint()"></i>
+        </div>
+
+        <div class="controls-mid">
+            <div class="control-item" id="hintBtn"><i class="fa-regular fa-lightbulb"></i> <span style="margin-left:8px">Hint</span></div>
+            <div class="control-item" id="notesToggleBtn"><i class="fa-solid fa-pencil"></i> <span id="notesStatus" style="margin-left:8px">Notes OFF</span></div>
+        </div>
+
+        <div class="numpad" id="numpad">
+            <div class="num-btn" data-val="1">1</div>
+            <div class="num-btn" data-val="2">2</div>
+            <div class="num-btn" data-val="3">3</div>
+            <div class="num-btn action-btn" id="eraseBtn"><i class="fa-solid fa-eraser"></i>Erase</div>
+            <div class="num-btn" data-val="4">4</div>
+            <div class="num-btn" data-val="5">5</div>
+            <div class="num-btn" data-val="6">6</div>
+            <div class="num-btn action-btn" id="undoBtn"><i class="fa-solid fa-rotate-left"></i>Undo</div>
+        </div>
+
+        <button class="result-btn" id="checkBtn">Check Progress</button>
+
+        <!-- Modals -->
+        <div id="resumeModal" class="modal-overlay hidden">
+            <div class="modal-content">
+                <h2 style="margin-bottom: 20px;">Resume Game?</h2>
+                <p style="margin: 15px 0; color: var(--text-secondary);">You have a saved game. Would you like to continue?</p>
+                <button class="end-game-btn" id="continueGameBtn">Continue Previous Game</button>
+                <button class="end-game-btn secondary-action" id="startNewGameBtn">Start New Game</button>
+            </div>
+        </div>
+
+        <div id="startModal" class="modal-overlay hidden">
+            <div class="modal-content">
+                <h2 style="margin-bottom: 20px;">New Game</h2>
+                <button class="difficulty-btn" data-diff="easy"><span>Easy</span><span>Deducible</span></button>
+                <button class="difficulty-btn" data-diff="medium"><span>Medium</span><span>Logical</span></button>
+                <button class="difficulty-btn" data-diff="hard"><span>Hard</span><span>Complex</span></button>
+            </div>
+        </div>
+
+        <div id="settingsModal" class="modal-overlay hidden">
+            <div class="modal-content">
+                <h2 style="margin-bottom: 20px;">Settings</h2>
+                <div class="settings-row">
+                    <span>Highlight Help</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="highlightToggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <button class="end-game-btn" onclick="closeSettingsModal()">Close</button>
+                <button class="end-game-btn secondary-action" onclick="showStartModal()">Switch Difficulty</button>
+            </div>
+        </div>
+
+        <div id="endModal" class="modal-overlay hidden">
+            <div class="modal-content">
+                <h2>Solved!</h2>
+                <p style="margin: 15px 0; color: var(--text-secondary);">Time: <span id="finalTime" style="color:white"></span></p>
+                <button class="end-game-btn" id="newGameTrigger">New Game</button>
+                <button class="end-game-btn secondary-action" id="replayBtn">Replay Board</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
