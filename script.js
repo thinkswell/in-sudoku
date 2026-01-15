@@ -263,8 +263,13 @@ function input(n) {
     else notesBoard[r][c].push(n);
     currentBoard[r][c] = 0;
   } else {
-    if (currentBoard[r][c] === n) return;
+    // Allow execution when erasing (n === 0) even if cell is already 0, to clear notes
+    if (currentBoard[r][c] === n && n !== 0) return;
     currentBoard[r][c] = n;
+    // Clear notes when erasing (n === 0)
+    if (n === 0) {
+      notesBoard[r][c] = [];
+    }
     if (n !== 0) {
       // Check if the user filled the hint cell with the correct value
       if (
